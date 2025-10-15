@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Temir Tulpar - Автосалон</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: #111;
+      color: white;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 2px;
+      color: #f1c40f;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin-left: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #f1c40f;
+    }
+    .notification {
+      position: sticky;
+      top: 70px;
+      background: #f1c40f;
+      text-align: center;
+      padding: 10px;
+      font-weight: bold;
+      z-index: 900;
+    }
+    .hero {
+      background: url('https://images.unsplash.com/photo-1549921296-3ecf9a34e3c4?auto=format&fit=crop&w=1400&q=80') no-repeat center center/cover;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-align: center;
+      position: relative;
+      z-index: 100; 
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .hero div {
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero h2 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      padding: 12px 25px;
+      background: #f1c40f;
+      color: #111;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #d4ac0d;
+    }
+    .catalog {
+      padding: 100px 50px 50px;
+      text-align: center;
+    }
+
+    .catalog h2 {
+      font-size: 36px;
+      margin-bottom: 30px;
+    }
+
+    .car {
+      float: left;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      width: 30%;
+      margin: 1.66%;
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .car:hover {
+      transform: translateY(-5px);
+    }
+
+    .car img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .car h3 {
+      margin: 15px 0;
+    }
+
+    .car p {
+      padding: 0 15px 15px;
+      color: #555;
+    }
+
+    .catalog::after {
+      content: "";
+      display: block;
+      clear: both;
+    }
+    #order {
+      background: #fff;
+      padding: 50px;
+      text-align: center;
+    }
+
+    form {
+      margin-top: 20px;
+    }
+
+    input, select {
+      padding: 10px;
+      margin: 10px;
+      width: 250px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .author {
+      position: fixed;
+      right: 10px;
+      bottom: 10px;
+      background: #111;
+      color: #f1c40f;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      z-index: 2000;
+    }
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 50px;
+    }
+
+    footer p {
+      margin: 5px 0;
+    }
+
+@media screen and (max-width: 900px) {
+      .car {
+        width: 45%;
+      }
+    }
+
+    @media screen and (max-width: 650px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .car {
+        width: 100%;
+      }
+
+      .catalog, #order {
+        padding: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Temir Tulpar</h1>
+    <nav>
+      <ul>
+        <li><a href="#">Главная</a></li>
+        <li><a href="#catalog">Каталог</a></li>
+        <li><a href="#order">Заказать машину</a></li>
+        <li><a href="#contacts">Контакты</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="notification">
+    🚗 Новое поступление: Deepal S07 и BYD Destroyer уже в продаже!
+  </div>
+
+  <section class="hero">
+    <div>
+      <h2>Ваш идеальный автомобиль ждет вас</h2>
+      <p>Лучшие машины в Казахстане — в Temir Tulpar</p>
+      <a href="#catalog" class="btn">Посмотреть каталог</a>
+    </div>
+  </section>
+
+  <section class="catalog" id="catalog">
+    <h2>Каталог машин</h2>
+
+    <div class="car">
+      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Car 1">
+      <h3>PORSCHE 911</h3>
+      <p>Стильный седан нового поколения.</p>
+    </div>
+
+    <div class="car">
+      <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80" alt="Car 2">
+      <h3>Deepal S07</h3>
+      <p>Мощный гибрид с расширенным запасом хода.</p>
+    </div>
+
+    <div class="car">
+      <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" alt="Car 3">
+      <h3>BYD Destroyer</h3>
+      <p>Инновации и экономичность в одном авто.</p>
+    </div>
+  </section>
+
+  <section id="order">
+    <h2>Заказать машину</h2>
+    <p>Оставьте заявку, и наши менеджеры свяжутся с вами.</p>
+    <form>
+      <input type="text" placeholder="Ваше имя" required>
+      <input type="tel" placeholder="Телефон" required>
+      <select>
+        <option>Changan Uni-V</option>
+        <option>Deepal S07</option>
+        <option>BYD Destroyer</option>
+      </select>
+      <button type="submit" class="btn">Отправить</button>
+    </form>
+  </section>
+
+  <footer id="contacts">
+    <p>📍 Алматы, Казахстан</p>
+    <p>📞 +7 777 123 45 67</p>
+    <p>© 2025 Temir Tulpar</p>
+  </footer>
+  <div class="author">
+    Автор: DAMELYA ZHANEL
+  </div>
+</body>
+</html>
